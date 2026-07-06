@@ -228,6 +228,7 @@ Scripts tested with following Nakivo versions:
 | V11.0.3        | OK                  | OK                       | OK                         |
 | V11.1.0        | OK                  | OK                       | OK                         |
 | V11.2.0        | OK                  | OK                       | OK                         |
+| V11.2.1        | OK                  | OK                       | OK                         |
 
 
 
