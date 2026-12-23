@@ -27,9 +27,10 @@
 #   1.2 - Improved output formatting
 #   1.3 - Refactored for robustness and consistency
 #   1.4 - Improved output format
+#   1.5 - Robust header detection
 
 Author="Manuel Sonder"
-Version="1.4"
+Version="1.5"
 
 set -o nounset
 set -o pipefail
@@ -117,7 +118,7 @@ if [[ "$output" == "no items" ]]; then
     die_unknown "No jobs found"
 fi
 
-jobs_output="$(printf '%s\n' "$output" | tail -n +2)"
+jobs_output="$(printf '%s\n' "$output" | grep -F "|")"
 [[ -n "$jobs_output" ]] || die_unknown "No job entries found after header"
 
 # --- Evaluate job states ---
@@ -138,6 +139,7 @@ while IFS= read -r line; do
     [[ -n "$name" ]] || name="unknown"
 
     last_norm="$(printf '%s' "$last" | tr '[:upper:]' '[:lower:]')"
+    [[ "$last_norm" == "last run" ]] && continue
 
     case "$last_norm" in
         "successful")
