@@ -230,7 +230,7 @@ Scripts tested with following Nakivo versions:
 | V11.2.0        | OK                  | OK                       | OK                         |
 | V11.2.1        | OK                  | OK                       | OK                         |
 | V11.2.2        | OK                  | OK                       | OK                         |
-| V11.3.0        | OK                  | OK                       | OK                         |
+| V11.3.0        | OK (>= V1.5)        | OK                       | OK                         |
 
 
 - The plugins rely on Nakivo CLI output parsing. Changes in CLI output format may break parsing.
